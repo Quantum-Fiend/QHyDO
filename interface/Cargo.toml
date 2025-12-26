@@ -1,0 +1,12 @@
+[package]
+name = "qhydo"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "qhydo"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.20", features = ["extension-module"] }
+qhydo_core = { path = "../core" }

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["maturin>=1.4,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "qhydo"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+    "numpy",
+    "networkx",
+    "ray",
+    "qiskit"
+]
+
+[tool.maturin]
+features = ["pyo3/extension-module"]
+manifest-path = "interface/Cargo.toml"
+module-name = "qhydo.qhydo" # This maps the rust module to be importable as `qhydo.qhydo` or just `qhydo` if we structure it right.
+# Better strategy: Let maturin build the .pyd, and we put it in python/qhydo or we just let it be the top level package.
+# Simplest: The python package is named `qhydo`. The rust extension is `_qhydo_core` or similar. 
+# But let's try to make the rust module directly `qhydo` or a submodule.
+# If module-name is "qhydo", it replaces the python package. 
+# Let's start with mixed Python/Rust layout. 
+# We have `python/qhydo`. We want the rust part to be `qhydo.core_rust`.
+
+[tool.maturin.sdist]
+include = ["core/**/*", "interface/**/*"]
